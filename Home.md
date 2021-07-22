@@ -58,3 +58,36 @@ Correct. You must pass the database name, username, and password parameters to c
 
 ***
 
+# Exercise 1: Create a View
+In this exercise, you will create a View and show a selection of data for a given table.
+
+Let's create a view called EMPSALARY to display salary along with some basic sensitive data of employees from the HR database. To create the EMPSALARY view from the EMPLOYEES table, copy the code below and paste it to the textbox of the Run SQL page. Click Run all.
+```
+CREATE VIEW EMPSALARY AS 
+SELECT EMP_ID, F_NAME, L_NAME, B_DATE, SEX, SALARY
+FROM EMPLOYEES; 
+```
+
+# Exercise 2: Update a View
+In this exercise, you will update a View to combine two or more tables in meaningful ways.
+
+It now seems that the EMPSALARY view we created in exercise 1 doesn't contain enough salary information, such as max/min salary and the job title of the employees. Let's update the EMPSALARY view:
+
+combining two tables EMPLOYEES and JOBS so that we can display our desired information from the HR database.
+including the columns JOB_TITLE, MIN_SALARY, MAX_SALARY of the JOBS table as well as excluding the SALARY column of the EMPLOYEES table.
+Copy the code below and paste it to the textbox of the Run SQL page. Click Run all.
+
+```
+CREATE OR REPLACE VIEW EMPSALARY  AS 
+SELECT EMP_ID, F_NAME, L_NAME, B_DATE, SEX, JOB_TITLE, MIN_SALARY, MAX_SALARY
+FROM EMPLOYEES, JOBS
+WHERE EMPLOYEES.JOB_ID = JOBS.JOB_IDENT;
+```
+
+# Exercise 3: Drop a View
+In this exercise, you will drop a created View.
+
+Let's delete the created EMPSALARY view. Copy the code below and paste it to the textbox of the Run SQL page. Click Run all.
+```
+DROP VIEW EMPSALARY;
+```
